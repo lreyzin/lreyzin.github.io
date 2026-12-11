@@ -18,7 +18,7 @@ Citations to my papers can be found on <a href="https://scholar.google.com/citat
 Paper tags are colored as follows:
 <span class="badge badge-success">book/chapter</span> <span class="badge badge-danger">journal article</span> <span class="badge badge-primary">conference article</span> <span class="badge badge-warning">editorial work</span> <span class="badge badge-light">manuscript</span>.<br><br>
 
-In December 2026, I ran an automated audit of my papers using ChatGPT 6.2 Astra (Ultra). As expected for the pre-LLM era, it discovered various mistakes. For now, I am posting this resport <a href="/assets/pdf/Publication_Review_Report.pdf">here</a>.
+In December 2026, I ran an automated audit of my papers using ChatGPT 6.2 Astra (Ultra). As expected for the pre-LLM era, it discovered various mistakes. For now, I am posting the resulting report <a href="/assets/pdf/Publication_Review_Report.pdf">here</a>.
 
 
 {% for y in page.years %}
