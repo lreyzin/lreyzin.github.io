@@ -17,7 +17,9 @@
             <abbr class="badge badge-warning">{{entry.abbr}}</abbr>
           {% else %}
 	    {% if entry.color == "green" %}
-              <abbr class="badge badge-success">{{entry.abbr}}</abbr>
+            <abbr class="badge badge-success">{{entry.abbr}}</abbr>
+	    {% elsif entry.color == "purple" %}
+            <abbr class="badge purple">{{entry.abbr}}</abbr>
             {% else %}
 	      <abbr class="badge">{{entry.abbr}}</abbr>
             {% endif %}
