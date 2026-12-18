@@ -163,6 +163,7 @@ footer p a,.back-to-top{text-underline-offset:3px}
 .rr-field svg { display:block; width:100%; height:155px; }
 .rr-tick { font:500 12px var(--mono,monospace); fill:#42584e; }
 .rr-control-panel { padding:12px 19px 17px; }
+.rr-last-mile { margin-top:14px; padding-top:12px; border-top:1px solid var(--rr-line); font-size:.98rem; line-height:1.5; text-wrap:pretty; }
 #rr-timeline { display:block; appearance:none; -webkit-appearance:none; width:100%; height:23px; margin:0 0 8px; border:0; cursor:pointer; background:transparent; accent-color:#17695f; }
 #rr-timeline::-webkit-slider-runnable-track { height:4px; border-radius:2px; background:linear-gradient(to right, #207e73 var(--rr-progress,0%),#d7dfd4 var(--rr-progress,0%)); }
 #rr-timeline::-webkit-slider-thumb { width:13px; height:13px; appearance:none; -webkit-appearance:none; margin-top:-4.5px; border:2px solid #fbfcf7; background:#146b62; border-radius:50%; box-shadow:0 0 0 1px #146b62; }
@@ -333,23 +334,20 @@ footer p a,.back-to-top{text-underline-offset:3px}
 .mw-presets button:focus-visible { outline: 2px solid #087e77; outline-offset: 2px; }
 .mw-partial { fill: #f9d5ad; stroke: #b77f4b; stroke-width: 1; }
 .mw-segment-note:not([hidden]) {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
   margin: -3px 26px 17px;
+  padding-top: 13px;
+  border-top: 1px solid var(--mw-line);
   color: var(--mw-muted);
-  font-size: .9rem;
-  line-height: 1.4;
+  font-size: .95rem;
+  line-height: 1.5;
+  text-wrap: pretty;
 }
-.mw-segment-note i {
-  width: 12px;
-  height: 12px;
-  flex: none;
-  align-self: flex-start;
-  margin-top: .22em;
-  border: 1px solid #b77f4b;
-  background: #f9d5ad;
+.mw-segment-note strong {
+  display: block;
+  color: var(--ink);
+  font-size: 1.06rem;
 }
+.mw-segment-note mark { color: inherit; background: #f9d5ad; padding-inline: .15em; }
 .mw-splits { display: flex; gap: 27px; padding-left: 26px; border-left: 1px solid var(--mw-line); }
 .mw-split { display: grid; gap: 3px; }
 .mw-split span { color: var(--mw-muted); font-size: .875rem; }
@@ -700,8 +698,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <div class="container last-fifth-inner">
         <h2 id="last-fifth-title">What about the last 0.2 miles?</h2>
         <div>
-          <p>Does Wave save a sprint for the finish? Click <strong>First mile</strong> and then <strong>Last mile</strong>. Compare the two stretches shaded orange. Wave runs the first 0.2 miles and the last 0.2 miles in exactly the same time, <strong>1:14.9</strong>.</p>
-          <p>Wave runs that same fast stretch after every whole-mile marker. If you start your stopwatch at mile 25.2, you catch the slower part too. The last full mile still takes Wave <strong>9:01</strong>.</p>
+          <p>Wave covers the last 0.2 miles in just <strong>1:14.9</strong>. It sounds like a sprint to the finish, but Wave runs just as fast after every whole-mile marker.</p>
+          <p>Choose <strong>Last mile</strong>. If you time Wave from mile 25.2 to the finish at 26.2, you include the fast stretch shaded in orange. <strong>Wave still takes 9:01</strong> to run that mile. Steady takes 9:00.</p>
         </div>
       </div>
     </aside>
@@ -866,6 +864,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <label class="rr-rate"><span>Speed</span><select aria-label="Playback speed"></select><svg viewBox="0 0 12 8" width="10" height="7" aria-hidden="true"><path d="m1 1.5 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></label>
           <div class="rr-standing">Both runners at the start</div>
         </div>
+        <p class="rr-last-mile" hidden>Wave runs the last 0.2 miles in just 1:14.9. The full mile from 25.2 to 26.2 <strong>still takes Wave 9:01</strong> and Steady 9:00.</p>
       </div>
     </div>
     <span class="rr-sr" role="status" aria-live="polite"></span>`;
@@ -976,6 +975,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
   function setMode(newMode) {
     mode = newMode;
+    root.querySelector('.rr-last-mile').hidden = mode !== 'stretch';
     timeline.min = mode === 'course' ? 0 : finalStretchTime;
     for (const button of root.querySelectorAll('[data-view]')) button.setAttribute('aria-pressed',String(button.dataset.view === mode));
     rateOptions();
@@ -1092,7 +1092,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   const waveTime = x => 541 * x - 35 * Math.sin(tau * x);
   const wavePace = x => 541 - 35 * tau * Math.cos(tau * x);
   const remainderStart = Math.floor(raceLength);
-  const remainderLength = raceLength - remainderStart;
   const partialSplit = (seconds) => {
     const tenths = Math.round(seconds * 10);
     return Math.floor(tenths / 600) + ":" + ((tenths % 600) / 10).toFixed(1).padStart(4, "0");
@@ -1137,8 +1136,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <div class="mw-split"><span>Wave (+1 s)</span><strong id="mw-wave-split">9:01</strong></div>
         </div>
       </div>
-      <div class="mw-segment-note" hidden>
-        <i aria-hidden="true"></i><span></span>
+      <div class="mw-segment-note" role="status" hidden>
+        <strong>Wave’s last mile still takes ${splitTime(waveTime(raceLength) - waveTime(maxStart))}.</strong>
+        From mile 25.2 to 26, Wave takes ${partialSplit(waveTime(remainderStart) - waveTime(maxStart))}.
+        The <mark>last 0.2 miles</mark> take ${partialSplit(waveTime(raceLength) - waveTime(remainderStart))}.
       </div>
     </div>`;
 
@@ -1151,26 +1152,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   const waveReadout = root.querySelector("#mw-wave-split");
   const presets = root.querySelectorAll(".mw-presets button");
   const segmentNote = root.querySelector(".mw-segment-note");
-  const segmentText = segmentNote.querySelector("span");
   let viewStart = 0;
 
   function draw() {
     const start = Number(slider.value);
     const end = start + 1;
-    const isFirst = start === 0;
     const isLast = start === maxStart;
-    const showPartial = isFirst || isLast;
-    const segmentStart = isLast ? remainderStart : 0;
-    const segmentEnd = isLast ? raceLength : remainderLength;
-    const firstTime = partialSplit(waveTime(remainderLength));
-    const segmentTime = partialSplit(waveTime(segmentEnd) - waveTime(segmentStart));
     for (const button of presets) {
       button.setAttribute("aria-pressed", String(Number(button.dataset.start) === start));
     }
-    segmentNote.hidden = !showPartial;
-    segmentText.textContent = isLast
-      ? "Wave’s last 0.2 miles took " + segmentTime + ". The first 0.2 miles took " + firstTime + "."
-      : "Wave runs the first 0.2 miles in " + firstTime + ". Select Last mile to compare.";
+    segmentNote.hidden = !isLast;
     const windowLabel = mile(start) + "–" + mile(end) + " mi";
     windowReadout.textContent = windowLabel;
     slider.setAttribute("aria-valuetext", "Mile " + mile(start) + " through " + mile(end));
@@ -1179,7 +1170,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     waveReadout.textContent = splitTime(waveTime(end) - waveTime(start));
     title.textContent = "Pace along the course. Highlighted mile " + mile(start) + " through " + mile(end)
       + ". Steady covers this mile in 9 minutes. Wave takes 9 minutes 1 second. Wave’s pace follows the same curve every mile.";
-    if (showPartial) title.textContent += " Orange shading marks mile " + mile(segmentStart) + " through " + mile(segmentEnd) + ".";
+    if (isLast) title.textContent += " The last mile includes the final 0.2 miles shaded in orange.";
 
     const width = Math.max(240, chart.getBoundingClientRect().width);
     const narrow = width < 540;
@@ -1208,8 +1199,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
     const lines = [];
     lines.push('<rect x="' + bandLeft + '" y="' + top + '" width="' + (bandRight - bandLeft) + '" height="' + plotHeight + '" fill="#e6ebe1"/>');
-    if (showPartial) {
-      lines.push('<rect x="' + x(segmentStart) + '" y="' + top + '" width="' + (x(segmentEnd) - x(segmentStart)) + '" height="' + plotHeight + '" class="mw-partial"/>');
+    if (isLast) {
+      lines.push('<rect x="' + x(remainderStart) + '" y="' + top + '" width="' + (bandRight - x(remainderStart)) + '" height="' + plotHeight + '" class="mw-partial"/>');
     }
     for (let minutes = 5; minutes <= 13; minutes += 2) {
       const yl = y(minutes * 60);
