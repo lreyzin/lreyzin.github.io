@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#092a33">
-  <meta name="description" content="Wave takes 9:01 on every one-mile stretch. Steady takes 9:00. Slide a mile window and replay the marathon to see how Wave still wins.">
+  <meta name="description" content="Two runners, Wave and Steady, line up for a marathon. Wave takes a second longer to run any mile you choose. Who wins the race?">
   <title>The Running Paradox</title>
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1NiA1MiI+PHJlY3Qgd2lkdGg9IjU2IiBoZWlnaHQ9IjUyIiBmaWxsPSIjMDgyYTMyIiByeD0iOSIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2UyZjU2NiIgc3Ryb2tlLXdpZHRoPSIzIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0IDExKSBza2V3WCgtMTYpIj48cmVjdCB4PSI4IiB5PSIyIiB3aWR0aD0iMzciIGhlaWdodD0iMjYiIHJ4PSIxMyIvPjxyZWN0IHg9IjEzIiB5PSI3IiB3aWR0aD0iMjciIGhlaWdodD0iMTYiIHJ4PSI4Ii8+PHBhdGggZD0iTTIzIDEyaDdhMyAzIDAgMCAxIDAgNmgtN2EzIDMgMCAwIDEgMC02WiIvPjwvZz48L3N2Zz4K" type="image/svg+xml">
   <style>
@@ -45,7 +45,7 @@ h1,h2,h3,p{margin:0}
 .opening h1 em{color:var(--lime);font-style:inherit}
 .opening-copy p{font-size:1rem;line-height:1.56;margin-top:13px;max-width:425px;color:#d5e4e0;text-wrap:pretty}
 .opening-copy .opening-lead{color:var(--paper);font:700 clamp(1.44rem,2.05vw,1.85rem)/1.22 var(--display);margin-top:24px}
-.opening-lead strong{color:var(--lime);white-space:nowrap}
+.opening-copy strong{color:var(--lime)}
 .last-fifth{background:#eaf0e4;border-bottom:1px solid var(--line)}
 .last-fifth-inner{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.5fr);align-items:start;gap:clamp(32px,4.2vw,72px);padding-block:27px 29px}
 .last-fifth h2{color:var(--ink);font:700 clamp(1.8rem,2.55vw,2.4rem)/1.05 var(--display);letter-spacing:-.01em}
@@ -688,9 +688,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <div class="container opening-grid">
         <div class="opening-copy">
           <h1 id="opening-title"><span>The Running</span> <em>Paradox</em></h1>
-          <p class="opening-lead">Wave is <strong>one second slower</strong> than Steady on every one-mile stretch.</p>
-          <p>Pick a starting point, even mile 0.35. Steady covers the next mile in <strong>9:00</strong>. Wave takes <strong>9:01</strong>. Move the slider to compare their times elsewhere on the course.</p>
-          <p>Steady holds a constant pace. Wave speeds up and slows down in a pattern that repeats every mile. As the window moves, each bit of the curve that drops off the left comes back in on the right.</p>
+          <p class="opening-lead">Imagine two runners, <strong>Wave</strong> and <strong>Steady</strong>, lining up for a marathon.</p>
+          <p>Steady runs at exactly nine minutes per mile. Wave starts fast, slows down, then picks up speed again. Wave repeats this pattern every mile.</p>
+          <p>At times Wave runs faster than Steady. But over <strong>any one-mile stretch</strong>, Wave is slower on average. Steady takes 9:00 to cover it. Wave takes 9:01.</p>
+          <p>Try timing them from mile 0.35 to mile 1.35. Now move the slider. Wherever you start, you get one complete cycle of Wave’s pace.</p>
         </div>
         <div id="mile-window"></div>
       </div>
@@ -699,8 +700,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <div class="container last-fifth-inner">
         <h2 id="last-fifth-title">What about the last 0.2 miles?</h2>
         <div>
-          <p>Wave runs from mile 26 to 26.2 exactly as from 0 to 0.2, or from 1 to 1.2. Each stretch takes <strong>1:14.9</strong>. The finish line just happens to fall in the fast part of the cycle.</p>
-          <p>Choose <strong>Last mile</strong> on the graph. The full stretch from 25.2 to 26.2 still takes <strong>9:01</strong>, including that fast finish.</p>
+          <p>Does Wave save a sprint for the finish? Click <strong>First mile</strong> and then <strong>Last mile</strong>. Compare the two stretches shaded orange. Wave runs the first 0.2 miles and the last 0.2 miles in exactly the same time, <strong>1:14.9</strong>.</p>
+          <p>Wave runs that same fast stretch after every whole-mile marker. If you start your stopwatch at mile 25.2, you catch the slower part too. The last full mile still takes Wave <strong>9:01</strong>.</p>
         </div>
       </div>
     </aside>
@@ -708,10 +709,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <div class="container">
         <p class="eyebrow section-label"><span class="accent-line"></span> Race simulator</p>
         <div class="section-heading">
-          <h2 id="race-title">Two runners. One course.</h2>
+          <h2 id="race-title">Who wins the marathon?</h2>
           <span class="course-distance"><svg aria-hidden="true"><use href="#flag"/></svg>26.2 mi course</span>
         </div>
-        <p class="section-intro">Wave takes longer on every full mile. Can Wave still cross the marathon finish line first? Start the race to find out. To see the decisive pass up close, choose <strong>Final stretch</strong>.</p>
+        <p class="section-intro">Steady beats Wave by a second on every mile you can measure. Is that enough to win? Press <strong>Play race</strong> to watch them run, or choose <strong>Final stretch</strong> to jump to mile 26.</p>
         <div id="race-simulator"></div>
       </div>
     </section>
@@ -721,8 +722,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <div>
             <p class="eyebrow section-label"><span class="accent-line"></span> The math</p>
             <h2 id="finish-title">Why does Wave win?</h2>
-            <p class="story-text">Stop the race at mile 26 and Steady wins by 26 seconds. On a 26.2-mile course, the clock keeps running for another fifth of a mile.</p>
-            <p class="story-text">Wave covers that last stretch in <strong>1:14.9</strong> to Steady’s <strong>1:48.0</strong>. That gain of 33.1 seconds erases the deficit and puts Wave across the line <strong>7.1 seconds ahead.</strong></p>
+            <p class="story-text">If the race ended at mile 26, Steady would win by 26 seconds. But the finish line is another 0.2 miles down the road, just as Wave is running fast again.</p>
+            <p class="story-text">Steady needs <strong>1:48.0</strong> to run those last 0.2 miles. Wave needs only <strong>1:14.9</strong>. In that short stretch, Wave makes up 33.1 seconds and wins by <strong>7.1 seconds</strong>.</p>
           </div>
           <div class="results-panel">
             <div class="results-head"><svg aria-hidden="true"><use href="#flag"/></svg><h3>At the line</h3></div>
@@ -738,19 +739,21 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         </div>
         <section class="own-split" id="fastest-mile" aria-labelledby="own-split-title">
           <h3 id="own-split-title">Your marathon pace can beat your own fastest mile split</h3>
-          <p>Slide a one-mile window anywhere along Wave’s race and the clock reads <strong>9:01</strong>. That makes 9:01 Wave’s fastest full mile of the race. Yet dividing the finish time of 3:55:40.9 by 26.2 miles gives <strong>8:59.73 per mile</strong>. The race ends in the fast part of the next cycle, so Wave averages 1.27 seconds per mile faster than that best split.</p>
+          <p>Imagine checking your watch after running Wave’s race. Your fastest mile took <strong>9:01</strong>. But divide your finish time of 3:55:40.9 by 26.2 miles and you get <strong>8:59.73 per mile</strong>. You averaged 1.27 seconds per mile faster over the whole marathon than you did on your best mile.</p>
         </section>
         <details class="proof">
           <summary><span><span class="proof-function" aria-hidden="true">ƒ</span> See the equations</span><span class="proof-toggle" aria-hidden="true"></span></summary>
           <div class="proof-body">
-            <p>Let <var>x</var> be distance in miles and <var>T</var>(<var>x</var>) the time in seconds when a runner reaches that point. Here are the clocks behind the simulation.</p>
+            <p>Let <var>x</var> be distance in miles and <var>T</var>(<var>x</var>) the time in seconds when a runner reaches that point. We can write down each runner’s time at any point on the course.</p>
             <div class="formulas">
               <div><b>Steady</b><span><var>T</var><sub>S</sub>(<var>x</var>) = 540<var>x</var></span></div>
               <div><b>Wave</b><span><var>T</var><sub>W</sub>(<var>x</var>) = 541<var>x</var> − 35 sin(2π<var>x</var>)</span></div>
             </div>
-            <p>To time the mile beginning at <var>a</var>, subtract the clock at <var>a</var> from the clock at <var>a</var> + 1. The sine has the same value at both ends, so it cancels. For any real <var>a</var> on the course with a full mile left, Steady’s difference is <strong>540 seconds</strong> and Wave’s is <strong>541 seconds</strong>.</p>
+            <p>Why do the mile times stay the same when you move the slider? Say you start timing Wave at mile 0.35. You miss the first 0.35 miles of the pattern, but you get them back between miles 1 and 1.35. You’ve timed exactly one full cycle.</p>
+            <p>For any starting point <var>a</var> between 0 and 25.2, the time for the next mile is <var>T</var>(<var>a</var> + 1) − <var>T</var>(<var>a</var>). The sine has the same value at both ends, so it cancels. That leaves <strong>540 seconds</strong> for Steady and <strong>541 seconds</strong> for Wave.</p>
             <p>For any whole-mile marker <var>n</var>, Wave’s clock satisfies <var>T</var><sub>W</sub>(<var>n</var> + <var>u</var>) − <var>T</var><sub>W</sub>(<var>n</var>) = <var>T</var><sub>W</sub>(<var>u</var>). Take <var>u</var> = 0.2. The first fifth of every cycle takes 541(0.2) − 35 sin(0.4π) ≈ 74.91 seconds, all the way through mile 26.</p>
-            <p>At 26.2 miles, the sine term saves Wave about 33.29 seconds against a cumulative cost of 26.2 seconds. Wave therefore finishes about 7.09 seconds earlier. Wave’s instantaneous pace is 541 − 70π cos(2π<var>x</var>) seconds per mile. It stays positive throughout the race.</p>
+            <p>Over 26.2 miles the sine term survives. Subtract Steady’s finish time from Wave’s and you get 26.2 − 35 sin(0.4π) ≈ −7.09 seconds. The negative sign tells us Wave finishes first.</p>
+            <p>The graph shows each runner’s pace at a given point. It’s the derivative of the time function. For Wave that’s 541 − 70π cos(2π<var>x</var>) seconds per mile, which stays positive throughout the race.</p>
             <p class="exact-note">The simulation uses the familiar rounded marathon distance of 26.2 miles. At the official 42.195 km (about 26.2188 miles), the same runners finish 8.11 seconds apart, with Wave still ahead.</p>
           </div>
         </details>
@@ -842,7 +845,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   }
 
   root.innerHTML = `
-    <div class="rr-cards">${card('steady', 'Steady', 'Constant pace', 1.8)}${card('wave', 'Wave', 'Periodic pace', 2.25)}</div>
+    <div class="rr-cards">${card('steady', 'Steady', 'Constant pace', 1.8)}${card('wave', 'Wave', 'Repeats every mile', 2.25)}</div>
     <div class="rr-console">
       <div class="rr-console-top">
         <div class="rr-view-switch" role="group" aria-label="Race view">
@@ -1104,7 +1107,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   root.innerHTML = `
     <div class="mw-panel">
       <div class="mw-chart-heading">
-        <div class="mw-chart-title">Instantaneous pace <span>(min/mi)</span></div>
+        <div class="mw-chart-title">Pace along the course <span>(min/mi)</span></div>
         <div class="mw-legend" aria-hidden="true">
           <span><i class="mw-steady-key"></i>Steady</span>
           <span><i class="mw-wave-key"></i>Wave</span>
@@ -1116,7 +1119,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <div class="mw-controls">
         <div class="mw-slider-box">
           <div class="mw-slider-heading">
-            <label for="mw-start-slider">Move the mile window</label>
+            <label for="mw-start-slider">Choose where to start timing</label>
             <output for="mw-start-slider" id="mw-selected-distance"></output>
           </div>
           <input id="mw-start-slider" type="range" min="0" max="25.2" step="0.01"
@@ -1124,7 +1127,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <div class="mw-slider-ends" aria-hidden="true"><span>0 mi</span><span>25.2 mi</span></div>
           <div class="mw-presets" role="group" aria-label="Example mile windows">
             <button type="button" data-start="0" aria-pressed="false">First mile</button>
-            <button type="button" data-start="0.35" aria-pressed="true">Offset mile</button>
+            <button type="button" data-start="0.35" aria-pressed="true">0.35–1.35 mi</button>
             <button type="button" data-start="${maxStart}" aria-pressed="false">Last mile</button>
           </div>
           <span class="mw-visually-hidden" id="mw-slider-instructions">Use the arrow keys to shift the start by one hundredth of a mile. Home and End select the first and last available mile.</span>
@@ -1166,8 +1169,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
     segmentNote.hidden = !showPartial;
     segmentText.textContent = isLast
-      ? "Wave’s last 0.2 mi takes " + segmentTime + ". The first 0.2 mi took " + firstTime + "."
-      : "Wave’s first 0.2 mi takes " + firstTime + ". Select Last mile to compare.";
+      ? "Wave’s last 0.2 miles took " + segmentTime + ". The first 0.2 miles took " + firstTime + "."
+      : "Wave runs the first 0.2 miles in " + firstTime + ". Select Last mile to compare.";
     const windowLabel = mile(start) + "–" + mile(end) + " mi";
     windowReadout.textContent = windowLabel;
     slider.setAttribute("aria-valuetext", "Mile " + mile(start) + " through " + mile(end));
